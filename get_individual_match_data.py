@@ -29,10 +29,13 @@ def process_api_data(gamename, tagline, gamecount, serverlocation) :
     def get_user_details (gamename, tagline):
         """RETURNS THE RIOT SPECIFIC USER ID FOR THE ACCOUNT PASSED IN"""
         print(f'Getting User Data for {gamename}')
-        inputs = {'gameName' : gamename, 'tagLine': tagline}
-        riot_url = 'https://americas.api.riotgames.com'
-        user_endpoint_url =f'/riot/account/v1/accounts/by-riot-id/{inputs['gameName']}/{inputs['tagLine']}'
-        return requests.get(riot_url + user_endpoint_url, headers=headers).json()['puuid']
+        try:
+            inputs = {'gameName' : gamename, 'tagLine': tagline}
+            riot_url = 'https://americas.api.riotgames.com'
+            user_endpoint_url =f'/riot/account/v1/accounts/by-riot-id/{inputs['gameName']}/{inputs['tagLine']}'
+            return requests.get(riot_url + user_endpoint_url, headers=headers).json()['puuid']
+        except Exception as e:
+            print(e)
 
     def get_match_data(user_puuid, gamecount, serverlocation):
         """RETURNS THE DETAILS FOR THE LAST N AMOUNT OF GAMES FOR THE SPECIFIC USER ID"""
